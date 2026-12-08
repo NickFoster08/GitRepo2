@@ -1,4 +1,3 @@
-cat << 'EOF' > run_snp_matrix.sh
 #!/bin/bash
 #SBATCH --job-name=vsnp_matrix
 #SBATCH --partition=batch
@@ -10,5 +9,5 @@ cat << 'EOF' > run_snp_matrix.sh
 #SBATCH --error=vsnp_matrix_%j.err
 
 cd $SLURM_SUBMIT_DIR
-python3 calc_all_snps.py
-EOF
+DATA=/scratch/nf26742/rerun_2025/step2_50318934
+python3 calc_all_snps.py $DATA/Mbovis-All-2026-12-07_14-55-11.fasta $DATA/all_samples_snp_matrix.csv
