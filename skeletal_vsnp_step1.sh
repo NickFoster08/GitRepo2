@@ -16,7 +16,7 @@ set -euo pipefail
 
 OUTDIR="/scratch/nf26742/rerun_2025/job_${SLURM_JOB_ID}"
 REFERENCE="/home/nf26742/vsnp3_test_dataset/vsnp_dependencies/Mycobacterium_AF2122"
-READDIR="/scratch/nf26742/Mbovis_Africa_Europe"
+READDIR="/scratch/nf26742/Mbovis_Africa_Europe/vSNP_Select"
 GBK_file="/home/nf26742/vsnp3_test_dataset/vsnp_dependencies/Mycobacterium_AF2122/NC_002945v4.gbk"
 
 module load vSNP3/3.31
