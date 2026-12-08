@@ -2,7 +2,7 @@ cat << 'EOF' > calc_all_snps.py
 #!/usr/bin/env python3
 import numpy as np
 
-FASTA_FILE = "Mbovis-All-2026-12-07_14-55-11.fasta"
+FASTA_FILE = "/scratch/nf26742/rerun_2025/step2_50883698/Mbovis-All/Mbovis-All-2026-12-07_14-55-11.fasta "
 OUTPUT_CSV = "all_samples_snp_matrix.csv"
 CHUNK_SIZE = 500
 
