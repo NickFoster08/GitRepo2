@@ -9,5 +9,5 @@
 #SBATCH --error=vsnp_matrix_%j.err
 
 cd $SLURM_SUBMIT_DIR
-DATA=/scratch/nf26742/rerun_2025/step2_50318934
+DATA=/scratch/nf26742/rerun_2025/step2_50883698
 python3 calc_all_snps.py $DATA/Mbovis-All-2026-12-07_14-55-11.fasta $DATA/all_samples_snp_matrix.csv
