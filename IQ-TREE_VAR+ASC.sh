@@ -32,20 +32,19 @@ module load IQ-TREE/3.0.1-gompi-2024a
 
 # Run IQ-TREE with outputs going into the clean folder
 iqtree3 \
- -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
- -m MFP+ASC \
- -nt 8 \
- -pre "$OUTDIR/iqtree_ASC" \
- -redo \
- || {
-  echo "ModelFinder failed, falling back to GTR+ASC+G4" >&2
-  iqtree3 \
-   -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
-   -m GTR+ASC+G4 \
-   -B 1000 --bnni \
-   -nt 8 \
-   -pre "$OUTDIR/iqtree_ASC_GTRG4_run2" \
-   -redo
+  -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
+  -m MFP+ASC \
+  -nt 8 \
+  -pre "$OUTDIR/iqtree_ASC_vSNP" \
+  -redo || {
+    echo "ModelFinder failed, falling back to GTR+ASC+G4" >&2
+    iqtree3 \
+      -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
+      -m GTR+ASC+G4 \
+      -B 1000 --bnni \
+      -nt 8 \
+      -pre "$OUTDIR/vSNP_Treemmer_ASC" \
+      -redo
 }
 
 
