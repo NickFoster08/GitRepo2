@@ -19,10 +19,10 @@ OUTDIR=/scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree
 mkdir -p $OUTDIR
 
 # Move to the folder containing the alignment
-cd /scratch/nf26742/rerun_2025/step2_50944996/Mbovis-All
+cd  /scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree/vSNP_Treemmer_ASC.varsites.phy
 
 # Check that the cleaned alignment exists
-if [ ! -f Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta ]; then
+if [ ! -f vSNP_Treemmer_ASC.varsites.phy]; then
     echo "Error: aln not found in this folder"
     exit 1
 fi
@@ -32,14 +32,14 @@ module load IQ-TREE/3.0.1-gompi-2024a
 
 # Run IQ-TREE with outputs going into the clean folder
 iqtree3 \
-  -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
+  -s vSNP_Treemmer_ASC.varsites.phy\
   -m MFP+ASC \
   -nt 8 \
   -pre "$OUTDIR/iqtree_ASC_vSNP" \
   -redo || {
     echo "ModelFinder failed, falling back to GTR+ASC+G4" >&2
     iqtree3 \
-      -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
+      -s vSNP_Treemmer_ASC.varsites.phy \
       -m GTR+ASC+G4 \
       -B 1000 --bnni \
       -nt 8 \
