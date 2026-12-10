@@ -13,7 +13,7 @@
 
 set -euo pipefail
 
-STEP1_DIR="/scratch/nf26742/rerun_2025/job_50318934"
+STEP1_DIR="/scratch/nf26742/rerun_2025/job_50909084"
 STEP2_DIR="/scratch/nf26742/rerun_2025/step2_${SLURM_JOB_ID}"
 DEPS="/home/nf26742/vsnp3_test_dataset/vsnp_dependencies/Mycobacterium_AF2122"
 
