@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH --job-name=VAR+ASC_IQTREE_EUR_AFR_BOVIS     # Job name
+#SBATCH --job-name=Vsnp_ASC_IQTREE_EUR_AFR_BOVIS     # Job name
 #SBATCH --partition=batch   # Partition (queue) name
 #SBATCH --ntasks=1                  # Run on a single CPU
 #SBATCH --cpus-per-task=8     #number of cores per task
@@ -13,16 +13,16 @@
 
 set -e
 
-OUTDIR=/scratch/nf26742/rerun_2025/job_48673716/bactopia-runs/snippy-20261002-131410/IQTree_NOREF/ASC_Run
+OUTDIR=/scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree
 
 # Make sure the output directory exists
 mkdir -p $OUTDIR
 
 # Move to the folder containing the alignment
-cd /scratch/nf26742/rerun_2025/job_48673716/bactopia-runs/snippy-20261002-131410/IQTree_NOREF/ASC_Run
+cd /scratch/nf26742/rerun_2025/step2_50944996/Mbovis-All
 
 # Check that the cleaned alignment exists
-if [ ! -f iqtree_ASC_GTRG4.varsites.phy ]; then
+if [ ! -f Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta ]; then
     echo "Error: aln not found in this folder"
     exit 1
 fi
@@ -32,16 +32,15 @@ module load IQ-TREE/3.0.1-gompi-2024a
 
 # Run IQ-TREE with outputs going into the clean folder
 iqtree3 \
- -s iqtree_ASC_GTRG4.varsites.phy \
+ -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
  -m MFP+ASC \
- -mset JC,HKY,GTR \
  -nt 8 \
  -pre "$OUTDIR/iqtree_ASC" \
  -redo \
  || {
   echo "ModelFinder failed, falling back to GTR+ASC+G4" >&2
   iqtree3 \
-   -s iqtree_ASC_GTRG4.varsites.phy \
+   -s Mbovis-All-2026-12-10_13-26-15_CLEANED.fasta \
    -m GTR+ASC+G4 \
    -B 1000 --bnni \
    -nt 8 \
