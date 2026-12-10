@@ -19,7 +19,7 @@ OUTDIR=/scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree
 mkdir -p $OUTDIR
 
 # Move to the folder containing the alignment
-cd  /scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree/vSNP_Treemmer_ASC.varsites.phy
+cd  /scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree
 
 # Check that the cleaned alignment exists
 if [ ! -f vSNP_Treemmer_ASC.varsites.phy]; then
