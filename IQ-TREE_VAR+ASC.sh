@@ -22,7 +22,7 @@ mkdir -p $OUTDIR
 cd  /scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree
 
 # Check that the cleaned alignment exists
-if [ ! -f vSNP_Treemmer_ASC_Nomask.varsites.phy]; then
+if [ ! -f vSNP_Treemmer_ASC_Nomask.varsites.phy ]; then
     echo "Error: aln not found in this folder"
     exit 1
 fi
