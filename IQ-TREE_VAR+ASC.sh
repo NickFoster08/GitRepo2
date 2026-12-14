@@ -43,7 +43,7 @@ iqtree3 \
       -m GTR+ASC+G4 \
       -B 1000 --bnni \
       -nt 8 \
-      -pre "$OUTDIR/vSNP_Treemmer_ASC" \
+      -pre "$OUTDIR/vSNP_Treemmer_ASC_2" \
       -redo
 }
 
