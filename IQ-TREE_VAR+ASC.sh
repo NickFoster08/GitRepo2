@@ -22,7 +22,7 @@ mkdir -p $OUTDIR
 cd  /scratch/nf26742/rerun_2025/step2_50944996/IQ_Tree
 
 # Check that the cleaned alignment exists
-if [ ! -f vSNP_Treemmer_ASC_2_Nomask.varsites.phy ]; then
+if [ ! -f vSNP_Treemmer_ASC_3.varsites.phy ]; then
     echo "Error: aln not found in this folder"
     exit 1
 fi
@@ -32,7 +32,7 @@ module load IQ-TREE/3.0.1-gompi-2024a
 
 # Run IQ-TREE with outputs going into the clean folder
     iqtree3 \
-      -s vSNP_Treemmer_ASC_2_Nomask.varsites.phy \
+      -s vSNP_Treemmer_ASC_3.varsites.phy \
       -m GTR+ASC+G4 \
       -B 1000 --bnni \
       -nt 8 \
